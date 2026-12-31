@@ -2,6 +2,9 @@
 # Money in and out of an account (account_id from finance-accounts; subscription_id from subscriptions).
 # Amounts are exact (money = numeric(19,4), decimal = numeric(30,10); SPEC-003); cross-cell ids (account_id, ...) are plain bigints, not foreign keys.
 cell: transactions
+# GET /readyz: 200 when the API role reaches this cell's tables, 503 when not. It wakes a sleeping database, so
+# the uptime monitor stays on /health; only the weekly quality check asks it.
+database_readiness: true
 title: Transactions
 resources:
   transaction:
